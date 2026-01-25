@@ -1,24 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:demo_project/pages/home.dart';
+import 'package:demo_project/pages/about.dart';
+import 'package:demo_project/pages/productList.dart';
+import 'package:demo_project/pages/login.dart';
+import 'package:demo_project/lab5/HomeMoviePage.dart';
+import 'package:demo_project/lab5/MovieDetailPage.dart';
 
 void main() {
-  runApp(MyApp(null));
+  runApp(const MyApp());
 }
-class MyApp extends StatelessWidget{
-  MyApp(Key ? key) : super(key:key);
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return MaterialApp(
-      title: 'My first app',
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text('App bar'),
-          backgroundColor: Colors.pink[200],
-        ),
-        body: Text('Hello flutter'),
-      ),
       debugShowCheckedModeBanner: false,
+
+      initialRoute: '/lab5_homemoviepage',
+
+      routes: {
+        '/lab5_homemoviepage' : (context) => const HomeMoviePage(),
+        '/product_list': (context) => const ProductListPage(),
+        '/login': (context) => const LoginPage(),
+        '/home': (context) => const HomePage(),
+        '/about': (context) => const AboutPage(),
+      },
     );
   }
 }
-
