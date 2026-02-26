@@ -5,9 +5,10 @@ import 'package:demo_project/pages/productList.dart';
 import 'package:demo_project/pages/login.dart';
 import 'package:demo_project/lab5/HomeMoviePage.dart';
 import 'package:demo_project/lab5/MovieDetailPage.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(ProviderScope(child: const MyApp()));
 }
 
 class MyApp extends StatelessWidget {

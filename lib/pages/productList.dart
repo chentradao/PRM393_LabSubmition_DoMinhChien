@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:demo_project/models/product.dart';
+import 'package:demo_project/services/GlobalStateService.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../widgets/CategoryMenu.dart';
 
-class ProductListPage extends StatelessWidget {
+class ProductListPage extends ConsumerWidget {
   const ProductListPage({super.key});
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-          leading: IconButton(onPressed: () {}, icon: const Icon(Icons.menu)),
+          leading: CategoryMenu(),
           title: const Text('Product list'),
-          actions: [IconButton(onPressed: () {
-            Navigator.pushReplacementNamed(context, '/about');
-          }, icon: const Icon(Icons.search))],
+          actions: [
+            TextButton(onPressed: (){
+              ref.read(loginState.notifier).state =! ref.watch(loginState);
+            },
+                child: Text(ref.watch(loginState)?"Logout":"Login")
+            ),
+          ],
           backgroundColor: Colors.green[200],
         ),
         bottomNavigationBar: BottomNavigationBar(
